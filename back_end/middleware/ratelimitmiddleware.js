@@ -1,0 +1,14 @@
+const ratelimit = require("express-rate-limit")
+
+const limiter = ratelimit({
+    windowMs:3*60*1000,
+    limit:5,
+    message:{
+        success:false,
+        message:"To many requests try after sometime"
+    },
+    standardHeaders:"draft-8",
+    legacyHeaders: false
+})
+
+module.exports= limiter
