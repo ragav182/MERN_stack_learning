@@ -42,9 +42,10 @@ const updateuserprofile = async (req, res, next) => {
             }
         ).select("-password")
         if (!updateuser) {
-            return res.status(400).json({
-                success: false,
-                message: "no user Id found"
+            res.status(200).json({
+                success: true,
+                message: "User updated successfully",
+                data: updateuser
             })
         }
     } catch (error) {
