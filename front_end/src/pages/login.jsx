@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import API from "../components/api";
 
 
@@ -14,8 +14,9 @@ function Login() {
 
   event.preventDefault()
   try{
-    const response = await API.post("/api/user/login",logindata)
+    const response = await API.post("/api/auth/login",logindata)
     if (response.data.success === true){
+      localStorage.setItem("token", response.data.token)
       alert("Login successful")
       navigate("/dashboard",{state:response.data})
     }

@@ -8,8 +8,8 @@ const authmiddleware = async (req, res, next) => {
     const authheader = req.headers.authorization;
 
     //checking header
-    if(!authheader || !authheader.startsWith("Bearer")){
-        return res.status(400).json({
+    if(!authheader || !authheader.startsWith("Bearer ") || !authheader.split(" ")[1]){
+        return res.status(401).json({
             success: false,
             message: "Access denied, Token required"
         })

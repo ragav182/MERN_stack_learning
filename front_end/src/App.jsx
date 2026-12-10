@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Projects from './pages/projects'
 import Task from './pages/task'
@@ -37,3 +36,4 @@ function App() {
   )
 }
 
+export default App

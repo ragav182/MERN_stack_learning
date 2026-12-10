@@ -3,41 +3,30 @@ import API from "../../components/api"
 
 
 function AdminDashboard(){
-    const [userdata, setUserdata]= useState("")
+    const [userdata, setUserdata]= useState(null)
     useEffect(()=>{
-        const getdata = async()=>{const response = await API.get("/api/users/getuser")}
-        try{
-        if (response.data.success === true){
-            setUserdata(response.data.data)
-        }else{
-            console.log(response.data.message)
+        const getdata = async()=>{
+            try {
+                const token = localStorage.getItem("token")
+                const response = await API.get("/api/users/getuserbyid", {
+                    headers: { Authorization: `Bearer ${token}` }
+                })
+                setUserdata(response.data.data)
+            } catch (error) {
+                console.error(error.response?.data ?? error.message)
+            }
         }
-        }catch{
-            console.log(error.response.data)
-        }
-    },[])  
+        getdata()
+    }, [])
     return(
-        <div className="bg-maber-200 hscreen w-full">
+        <div className="w-full">
             <h1>AdminDashboard</h1>
-            <table>
-                <thead>
-                    <th>S.No</th>
-                    <th>user id</th>
-                    <th>name</th>
-                    <th>email</th>
-                    <th>age</th>
-                </thead>
-                <tbody>
-                    {userdata.map((user, index)=>(
-                        <tr key={user._id}>
-                            <td>{index+1}</td>
-                            <td>{user._id}</td>
-                            <td>{user.username}</td>
-                            <td>{}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            {userdata && <div>
+                <p>User ID: {userdata._id}</p>
+                <p>Name: {userdata.name}</p>
+                <p>Email: {userdata.email}</p>
+                <p>Age: {userdata.age}</p>
+            </div>}
         </div>
     )
 }

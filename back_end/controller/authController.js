@@ -17,24 +17,29 @@ const registerUser = async (req, res,next) => {
         }
 
         const hasedpassword = await bcrypt.hash(password,10);
-        const user = await User({
+        const user = new User({
             name,
             email,
             password: hasedpassword,
             age
         })
         
-        console.log(user)
         await user.save()
         res.status(200).json({
             success: true,
             message: "data stored successfully",
-            data: user
+            data: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                age: user.age,
+                role: user.role
+            }
         })
     }catch(error){
-        if (error.message === "Validation Error"){
+        if (error.name === "ValidationError"){
             return res.status(400).json({
-                succes: false,
+                success: false,
                 message: error.message
             })
         }
@@ -61,7 +66,7 @@ const loginUser = async (req,res) =>{
 
             const validPassword = await bcrypt.compare(password,user.password)
             if (!validPassword){
-                return res.status(200).json({
+                return res.status(401).json({
                     success: false,
                     message: "password not matched"
                 })
@@ -71,14 +76,12 @@ const loginUser = async (req,res) =>{
             const token = jwt.sign(
                 {
                     id: user._id,
-                    role: "user"
+                    role: user.role
                 },
                 process.env.JWT_SECRET,{
                     expiresIn: "1d"
                 }
             )
-            console.log(token)
-            
             return res.status(200).json({
                 success: true,
                 message: "login Successfully",
