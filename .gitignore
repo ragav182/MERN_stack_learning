@@ -1,2 +1,10 @@
-
 back_end/.env
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+logs/
+*.log
+coverage/

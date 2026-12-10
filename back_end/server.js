@@ -1,41 +1,46 @@
 const express = require("express")
 const cors = require("cors")
-const app = express()
 const connectDB = require("./config/db")
 const dotenv = require("dotenv")
-const authRoutes = require("./routes/authRoutes")
-const userRoutes = require("./routes/userRoutes")
-const limiter = require("./middleware/ratelimitmiddleware")
-const errormiddleware = require("./middleware/errorhandling")
-
 dotenv.config()
 connectDB()
 
-const allowedOrgins = [
+const authRoutes = require("./routes/authRoutes")
+const userRoutes = require("./routes/userRoutes")
+
+const errormiddleware = require("./middleware/errorhandling")
+const limiter = require("./middleware/ratelimitmiddleware");
+const app = express()
+app.set("trust proxy", 1);
+
+const allowedorigins = [
     "http://localhost:5173",
+    "https://pulsework-ai.vercel.app"
+
 ]
-const corsOption = {
-    origin: function (origin, callback) {
-        if (!origin) {
-            return (null, true)
+
+const corsOptions = {
+    origin: function(origin, callback){
+        if(!origin){
+            return callback(null, true)
         }
-        if (allowedOrgins.includes(origin)) {
-            callback(null, true)
-        }
-        else {
-            callback(new error("not allowed by cors"))
+        if(allowedorigins.includes(origin)){
+            callback(null, true);
+        }else{
+            callback(new Error("Not allowed by CORS"))
         }
     },
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-    allowHeader: ["Content-type", "Authorization"]
+    allowedHeader: ["Content-type","Authorization"]
 }
-
-app.use(cors(corsOption))
+app.use(cors(corsOptions))
 app.use(express.json())
+
+
 app.use(limiter)
-app.use("/api/user", limiter, authRoutes)
-app.use("/api/user", limiter, userRoutes)
+app.use("/api/auth", authRoutes);
+app.use("/api/users",limiter, userRoutes);
 app.use(errormiddleware)
-app.listen(5001, () => {
-    console.log("sever is runnig on port 5001")
+app.listen(5001,()=>{
+    console.log("Server is running on port 5001")
 })

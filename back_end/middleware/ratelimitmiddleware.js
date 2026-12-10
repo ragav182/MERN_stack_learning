@@ -8,7 +8,10 @@ const limiter = ratelimit({
         message:"To many requests try after sometime"
     },
     standardHeaders:"draft-8",
-    legacyHeaders: false
+    legacyHeaders: true,
+    validate:{
+        forwardedHeader: false
+    }
 })
 
 module.exports= limiter

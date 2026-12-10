@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { useEffect } from "react";
 import API from "../../components/api";
 import { useState } from "react";
@@ -54,11 +53,3 @@ function Details() {
 }
 
 export default Details;
-=======
-function UserDetails() {
-    return(
-        <div>User Details</div>
-    )    
-}
-export default UserDetails
->>>>>>> 74114e2bb1080fd15e2c265399a6a66f8eddf1c8

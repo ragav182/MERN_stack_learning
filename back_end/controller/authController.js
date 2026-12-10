@@ -3,7 +3,7 @@ const bcrypt = require("bcrypt")
 const dotenv = require("dotenv")
 dotenv.config()
 
-const registerUser = async (req, res) => {
+const registerUser = async (req, res,next) => {
     try {
         const { name, email, password, age } = req.body
         
@@ -24,7 +24,7 @@ const registerUser = async (req, res) => {
             age
         })
         
-        console.log(data)
+        console.log(user)
         await user.save()
         res.status(200).json({
             success: true,
@@ -44,11 +44,11 @@ const registerUser = async (req, res) => {
                 message: "Email not valid"
             })
         }
-        next()
+        next(error)
     }
 }
 
-const loginuser = async (req,res) =>{
+const loginUser = async (req,res) =>{
         try{
             const {email, password}=req.body;
             const user = await User.findOne({email})
@@ -87,7 +87,6 @@ const loginuser = async (req,res) =>{
                     name:user.name,
                     email:user.email,
                     id:user._id,
-                    password:user.password,
                     age:user.age
                 }
             })
@@ -97,4 +96,4 @@ const loginuser = async (req,res) =>{
 }
 
 
-module.exports = { registerUser, loginuser}
+module.exports = { registerUser, loginUser}
