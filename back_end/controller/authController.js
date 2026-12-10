@@ -6,7 +6,6 @@ dotenv.config()
 const registerUser = async (req, res) => {
     try {
         const { name, email, password, age } = req.body
-    
         
         const existnguser = await User.findOne({email})
         if (existnguser) {
@@ -25,6 +24,7 @@ const registerUser = async (req, res) => {
             age
         })
         
+        console.log(data)
         await user.save()
         res.status(200).json({
             success: true,
@@ -44,16 +44,11 @@ const registerUser = async (req, res) => {
                 message: "Email not valid"
             })
         }
-        res.status(500).json({
-            success: false,
-            message: "registration failed",
-            data: error
-        })
+        next()
     }
-    
 }
 
-    const loginuser = async (req,res) =>{
+const loginuser = async (req,res) =>{
         try{
             const {email, password}=req.body;
             const user = await User.findOne({email})
@@ -97,12 +92,9 @@ const registerUser = async (req, res) => {
                 }
             })
         }catch(error){
-            return res.status(500).json({
-                success: false,
-                message: "login failed"
-            })
-        }
+            next(error)
     }
-    
+}
+
 
 module.exports = { registerUser, loginuser}
