@@ -14,7 +14,8 @@ app.set("trust proxy", 1);
 
 const allowedorigins = [
     "http://localhost:5173",
-    process.env.FRONTEND_URL
+    process.env.FRONTEND_URL,
+    "https://mern-stack-learning-ochre.vercel.app"
 ].filter(Boolean)
 
 const corsOptions = {
