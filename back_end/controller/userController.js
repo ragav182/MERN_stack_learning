@@ -11,7 +11,7 @@ const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 
 const getusers = async(req,res,next) => {
     try{
-        const users = await User.find().select("-password")
+        const users = await User.find({ role: "user" }).select("-password")
         res.status(200).json({
             success: true,
             message: "data fetched",

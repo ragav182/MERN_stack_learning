@@ -21,7 +21,10 @@ const registerUser = async (req, res,next) => {
             name,
             email,
             password: hasedpassword,
-            age
+            age,
+            // Public registration must never grant elevated access, even if
+            // the request body includes a role field.
+            role: "user"
         })
         
         await user.save()
