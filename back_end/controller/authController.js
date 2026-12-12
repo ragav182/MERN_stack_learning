@@ -93,7 +93,8 @@ const loginUser = async (req,res) =>{
                     name:user.name,
                     email:user.email,
                     id:user._id,
-                    age:user.age
+                    age:user.age,
+                    role:user.role
                 }
             })
         }catch(error){

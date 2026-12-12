@@ -18,7 +18,7 @@ function Login() {
     if (response.data.success === true){
       localStorage.setItem("token", response.data.token)
       alert("Login successful")
-      navigate("/dashboard",{state:response.data})
+      navigate(response.data.ldata?.role === "admin" ? "/admin/dashboard" : "/dashboard",{state:response.data})
     }
   }catch(error){
     console.log(error.response.data)

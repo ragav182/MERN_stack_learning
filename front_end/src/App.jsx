@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Projects from './pages/projects'
 import Task from './pages/task'
 import Calendar from './pages/calendar'
@@ -27,6 +27,7 @@ function App() {
         <Route path='/team' element={<Team/>}/>
         <Route path='/register' element={<Register/>}/>
         <Route path='/admin' element={<Admin/>}>
+          <Route index element={<Navigate to="dashboard" replace/>}/>
           <Route path='dashboard' element={<AdminDashboard/>}/>
           <Route path='userdetails' element={<UserDetails/>}/>
           <Route path='settings' element={<AdminSettings/>}/>
